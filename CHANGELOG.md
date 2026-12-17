@@ -6,6 +6,75 @@ To go back: close Anki, unzip a version over the add-on folder, restart Anki.
 Older versions (2.1–2.8) only have their main file (`__init__.py`) saved, in
 `Versions\Partial backups (2.1-2.8)`.
 
+## 2.52 - Search panel
+- **New: Search Panel,** a small web browser on the right side of Anki. Highlight words on a card and click Online, or press Ctrl+Alt+F on any card. With nothing highlighted, the same button or keys open and close the panel.
+- **Engines:** DuckDuckGo, Google, Bing, Google Images, PubMed, Wikipedia. Click another one to run the same search there; the last one you used is remembered. Change the list under `search_engines` in the add-on config.
+- **Your keys are safe:** while you type in the panel, Space, Enter and 1-4 don't answer the card. Esc in the search box goes back to the card.
+- **Google** may show an "I'm not a robot" check in the panel. The arrow (top right of the page) opens the page in your normal browser.
+- **Off switch:** Feature Switches > "Search panel". Online then uses Synapse or your browser, as before.
+
+## 2.51 - Hide button
+- **New: Hide,** top right on the home screen. Everything but the sidebar disappears so you can see the background. The button moves to the sidebar's outer edge as a "Show" tab; click it (or Home / Decks) to bring everything back.
+
+## 2.50 - No more flicker, smaller, less blue
+- **Fixed:** panels flickering or vanishing when the mouse moved, the page scrolled or a theme was animated. The live background blur caused it; panels are now nearly solid instead.
+- **Default dark look:** neutral grey instead of blue-grey. Blue stays on buttons, links and the selected item.
+- **Smaller:** home screen and deck overview panel 14% smaller, Anki's Stats window 15% smaller. Change `SCALE` and `STATS_ZOOM` in `tokens.py` to adjust.
+
+## 2.49 - Pinball
+- **New mini-game: Pinball,** a space table. ← → (or A D) work the flippers; hold Space and let go to launch. Bumpers, slingshots, a wormhole, three top lanes (all three raise the multiplier, up to 5×) and six SWANKI letters (+10,000).
+- **Missions:** the ring in the middle shows your progress. Every third mission gives an extra ball.
+- **Ball save:** each ball comes back once if you lose it in the first 8 seconds. Your best score is saved.
+
+## 2.48 - Glass home screen
+- **New home screen:** glass sidebar (Home, Decks, Stats, Browse, Settings, Sync), exam countdown, three number cards, Daily Goals, Study Heatmap and your decks on one page. Anki's own top and bottom bars are hidden there and come back in a deck or review.
+- **Light and dark:** everything follows Anki's Light / Dark setting and your SWANKI theme, live. Every theme now has both versions, and accent colours are adjusted so text stays readable.
+- **One set of colours:** `tokens.py` holds all colours, glass and shadows. The home screen, deck overview, Timer, Music, Report, Games, pop-ups and SWANKI dialogs use it.
+- **Deck search:** type in Search on the Decks card to jump to any deck, including subdecks.
+- **Go back any time:** Feature Switches > "Glass home screen" off brings back the older cards.
+- **Unchanged:** review cards, Smelt and Temper windows, and all your data.
+- **Fixed:** tick boxes in the Exam Countdown list were hard to see; "Focus music & timer" was missing its "&".
+## 2.47 - Smelt safety check, sorting and pop-ups
+- **Safety check rewritten:** plain sentences with a colour. Green = no problem with deleting that card, yellow = your call, red = keep it. It looks at the merge draft as it is now, so facts the draft adds no longer count as lost.
+- **Same answer, worded differently** (α 1 -adrenergic / α1-adrenergic antagonism, SSRIs / selective serotonin reuptake inhibitors) now goes to For Review, not Look-alikes. Pairs with matching answers are shown from 50% similar. These never merge by themselves.
+- **Fixed:** Greek letters and arrows were ignored, so α1 and β1, or ↑ and ↓, counted as the same answer.
+- **Fixed:** the merge draft could list the other card's right answer as a "Wrong choice".
+- **Fixed:** the merge draft kept the other card's choice letters, e.g. "(Choice B)". It now names the choice.
+- **Tick boxes:** the whole left edge of a row ticks it. The button shows how many: Move 2 to Review, Apply (3).
+- **Sort:** click Similarity to switch between highest and lowest first.
+- **Pop-ups** (done message, Apply question, warnings) match the window.
+
+## 2.46 - Smelt redesign
+- **Smelt Duplicates has a new look:** pairs on the left, the two cards side by side on the right. It stays light even when Anki is dark. Drag the title bar to move it, an edge to resize it; double-click the title for full size.
+- **Tick the pairs you want**, then Apply. Auto pairs start ticked, For Review pairs never do.
+- **Keep either card:** use ⇄ or a Keep box. The safety check, tags and merge draft are redone for the card you keep. Suspend and Keep both are in the Keep box too.
+- **Merge draft is plain text** now, not HTML. One line per fact, • for a bullet.
+- **Look-alikes:** tick several and move them to review together.
+- **Undo fix:** a run of more than about 14 pairs is now still one Edit › Undo step.
+- Same matching rules, re-checks and backups as before.
+
+## 2.45 - End-of-deck progress window
+- **Finish a deck** and SWANKI now takes you back to the Decks screen and opens a progress window: XP gained, level bar, new level or rank, challenges completed, and your accuracy and pace against your last 7 days.
+- Closes with Nice!, Esc or a click outside. Part of the **XP, levels + daily challenges** switch. Cards and scheduling are never touched.
+
+## 2.44 — Smelt Duplicates
+- **SWANKI menu → Smelt Duplicates…** finds cards in the **EVMS BMB - Psych Block** deck that ask the same thing and merges them into the better card. It only shows when that deck exists, and it never reads any other deck (AnKing / AnkiHub included).
+- **Deck picker:** any level of the Psych deck tree, with **Include subdecks**. **Compare with…** looks only for overlap between two decks.
+- **Three tabs:** **Auto** (≥90% similar, same answer, same subject, passes every delete-safety check, nothing to merge but tags), **For Review** (both cards side by side, each failed check, and an editable "Also from…" merge draft), and **Look-alikes** (similar wording, different answer; listed only).
+- **Per pair:** No change · Merge, then delete · Merge, then suspend · Keep both (hidden on future scans).
+- **Apply** changes nothing until you confirm. It re-checks every note first (still EVMS, no ankihub_id, not edited since the scan), saves a JSON backup to `user_files\smelt_backups\`, tags notes `consolidated_<date>`, and makes the whole run **one Edit › Undo step**. Counts go to `user_files\smelt_runs.csv`.
+
+## 2.43 — Focus Timer task list upgrades
+- **Edit tasks after adding them:** click ✎ (or double-click a task) to change its name, session estimate or project/subject. Enter saves, Esc cancels.
+- **Drag to reorder:** click and drag a task above or below others. It follows your cursor and the other tasks slide out of the way. A plain click still picks the current task.
+- **Three separate cards:** your open tasks, an "Add a task" card, and a Done card with Clear done. Ticked tasks move down to Done.
+- **Subject list with delete:** the Project / subject box shows your saved subjects. Click one to fill it in, or click its ✕ to remove it from the list.
+- **Deck picker:** a Deck ▾ button next to "What are you studying?" lists your Anki decks and subdecks, with search. Picking one fills in the deck's short name, and its top deck as the subject if that box is empty.
+
+## 2.42 — Works with renamed note types
+- "Show AnKing cards in NBME style" now finds your cloze design under the name **NMBE cloze** as well as the old **AnKing NMBE**.
+- Menu and help text use the new note-type names (NMBE basic, NMBE cloze).
+
 ## 2.41 — Cleaner menu, click-away windows, Matrix umbrella
 - **Minimal SWANKI menu:** Focus Music, Focus Timer, Mini-Games and Exam Countdown on top; everything else grouped under **Look**, **Stats** and **Settings**. No icons, short names, checkmarks for on/off items. Every feature and shortcut is still there.
 - **Click away to close:** Focus Music, Focus Timer, Mini-Games and Report close when you click anywhere else in Anki (an empty spot on the Decks screen, for example). Music keeps playing and the timer keeps running. Switching between SWANKI windows or into another program leaves them open. Turn it off in Settings → Close Pop-ups on Outside Click.
